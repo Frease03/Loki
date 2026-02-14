@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: loki-prod
+
+namePrefix: prod-
+
+commonLabels:
+  environment: prod
+
+resources:
+  - ../../base
+
+patches:
+  - path: deployment-patch.yaml
+  - path: pvc-patch.yaml
+
+configMapGenerator:
+  - name: loki-config
+    behavior: replace
+    files:
+      - loki.yaml=loki-config.yaml
